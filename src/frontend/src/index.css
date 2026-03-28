@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Figtree";
+  src: url("/assets/fonts/Figtree.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Dark guitar theme - force dark */
+    --background: 0.1 0.008 250;
+    --foreground: 0.95 0.005 250;
+    --card: 0.14 0.01 250;
+    --card-foreground: 0.95 0.005 250;
+    --popover: 0.14 0.01 250;
+    --popover-foreground: 0.95 0.005 250;
+    --primary: 0.72 0.12 75;
+    --primary-foreground: 0.12 0.005 250;
+    --secondary: 0.2 0.012 250;
+    --secondary-foreground: 0.95 0.005 250;
+    --muted: 0.18 0.01 250;
+    --muted-foreground: 0.6 0.008 250;
+    --accent: 0.72 0.12 75;
+    --accent-foreground: 0.12 0.005 250;
+    --destructive: 0.6 0.18 25;
+    --destructive-foreground: 0.95 0.005 250;
+    --border: 0.25 0.015 250;
+    --input: 0.2 0.012 250;
+    --ring: 0.72 0.12 75;
+    --chart-1: 0.72 0.12 75;
+    --chart-2: 0.65 0.15 145;
+    --chart-3: 0.6 0.18 25;
+    --chart-4: 0.55 0.12 200;
+    --chart-5: 0.5 0.1 300;
+    --sidebar: 0.12 0.01 250;
+    --sidebar-foreground: 0.95 0.005 250;
+    --sidebar-primary: 0.72 0.12 75;
+    --sidebar-primary-foreground: 0.12 0.005 250;
+    --sidebar-accent: 0.2 0.012 250;
+    --sidebar-accent-foreground: 0.95 0.005 250;
+    --sidebar-border: 0.25 0.015 250;
+    --sidebar-ring: 0.72 0.12 75;
+    /* Custom gold tokens */
+    --gold: 0.72 0.12 75;
+    --gold-dim: 0.55 0.1 75;
+    --gold-glow: 0.8 0.14 75;
+    --success: 0.65 0.15 145;
+    --danger: 0.6 0.18 25;
+  }
+
+  /* No dark class needed - app is always dark */
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    background-color: oklch(0.1 0.008 250);
+    color: oklch(0.95 0.005 250);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.3 0.015 250);
+  border-radius: 2px;
+}
+
+/* Gold glow animation */
+@keyframes gold-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 8px oklch(0.72 0.12 75 / 0.4);
+  }
+  50% {
+    box-shadow: 0 0 20px oklch(0.72 0.12 75 / 0.7);
+  }
+}
+
+@keyframes beat-flash {
+  0% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+}
+
+.gold-glow {
+  animation: gold-pulse 2s ease-in-out infinite;
+}
+.beat-active {
+  animation: beat-flash 0.15s ease-out forwards;
+}
+
+/* Tab transition */
+.tab-content {
+  animation: fadeIn 0.2s ease-out;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
